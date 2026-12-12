@@ -1,16 +1,27 @@
-# login_auth
+# Flutter Login & Sign-up with SQLite
 
-A new Flutter project.
+An offline-first authentication flow in **Flutter** backed by a local **SQLite** database (`sqflite`). Users can sign up, log in, and view a profile with a picture chosen from the gallery.
 
-## Getting Started
+![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white) ![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 
-This project is a starting point for a Flutter application.
+## Features
+- Sign-up and login screens with form validation and password visibility toggle
+- Users stored in a local SQLite table through a `DatabaseHelper` (create table, insert, authenticate, fetch user)
+- Profile screen with avatar from `image_picker`
+- Reusable UI components: custom button, input field and colour palette
 
-A few resources to get you started if this is your first Flutter project:
+## Structure
+```
+lib/
+  main.dart
+  SQLite/database_helper.dart   database open/create + queries
+  JSON/users.dart               Users model (toMap / fromMap)
+  Views/                        auth, login, signup, profile screens
+  Components/                   button, text field, colors
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Run
+```bash
+flutter pub get
+flutter run
+```
